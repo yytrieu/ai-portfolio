@@ -1488,10 +1488,10 @@ class Component extends DCLogic {
       nearModelOpen: this.state.nearZoom === 'model',
       nearReelOpen: this.state.nearZoom === 'reel',
       nearLabel: (this.state.nearImg || 0) + 1,
-      nearSrc: 'near-heartpendant' + (this.state.nearImg ? this.state.nearImg + 1 : '') + '.avif',
+      nearSrc: (this.state.nearImg ? 'near-heartpendant' + (this.state.nearImg + 1) : 'nearheartpendant') + '.avif',
       nearThumbs: [0, 1, 2, 3, 4, 5].map((i) => ({
         label: i + 1,
-        src: 'near-heartpendant' + (i ? i + 1 : '') + '.avif',
+        src: (i ? 'near-heartpendant' + (i + 1) : 'nearheartpendant') + '.avif',
         border: (this.state.nearImg || 0) === i ? '2px solid #111' : '2px solid transparent',
         pick: () => this.setState({ nearImg: i })
       })),
