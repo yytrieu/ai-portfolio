@@ -17,6 +17,16 @@
   body { margin: 0; background: #fff; color: #111; font-family: Jost, "Century Gothic", sans-serif; -webkit-font-smoothing: antialiased; }
   a { color: #111; text-decoration: none; }
   a:hover { color: #b8552b; }
+  .near-cols { display:grid; grid-template-columns:45fr 55fr; align-items:start; gap:0 2px; }
+  .near-gallery { align-self:stretch; display:flex; align-items:center; background:#f2f2f2; padding:clamp(12px,2.4vw,32px); }
+  .near-gallery-row { display:flex; gap:clamp(10px,1.6vw,28px); width:100%; }
+  .near-thumbs { display:flex; flex-direction:column; justify-content:space-between; gap:10px; flex:none; width:clamp(40px,5vw,70px); }
+  @media (max-width:760px) {
+    .near-cols { grid-template-columns:1fr; gap:24px; }
+    .near-gallery { padding:16px; }
+    .near-gallery-row { flex-direction:column-reverse; }
+    .near-thumbs { flex-direction:row; width:100%; }
+  }
   @keyframes noodle { to { stroke-dashoffset: -100; } }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
   @keyframes hiSpin { to { transform: rotate(1turn); } }
@@ -61,6 +71,24 @@
       <img src="assets/nandemoii-4.avif" alt="" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block"></img>
       <div style="position:absolute; left:50%; bottom:0; transform:translate(-50%,42%); display:flex; align-items:flex-end">
         <button onClick="{{ openNandemoii }}" style="position:relative; isolation:isolate; border:0; cursor:pointer; font-family:inherit; background:#5257b0; color:#fff; border-radius:999px; padding:clamp(24px,3vw,39px) clamp(51px,7.5vw,108px); font-size:clamp(22px,2.55vw,42px); font-weight:600; letter-spacing:.04em; text-transform:uppercase; box-shadow:0 10px 30px rgba(40,42,90,.22), 0 0 0 2px rgba(226,184,255,.95), 0 0 18px 2px rgba(216,180,254,.55), 0 0 34px 6px rgba(216,180,254,.28)" style-hover="background:#464b9e">Open project</button>
+        <svg viewBox="0 0 24 30" aria-hidden="true" style="width:clamp(33px,3.9vw,63px); height:auto; margin-left:.1em; margin-bottom:-.15em; display:block; flex:none">
+          <path d="M2 1.6 L2 27 L8.4 20.8 L12.6 29.2 L16.4 27.4 L12.2 19 L21 18.6 Z" fill="#fff" stroke="#111" stroke-width="1.8" stroke-linejoin="round"></path>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:clamp(70px,12vh,150px) 0 clamp(80px,14vh,170px); background:#fff">
+    <h2 style="margin:0 0 clamp(40px,7vh,96px); text-align:center; font-size:clamp(30px,5.2vw,64px); font-weight:600; letter-spacing:-.015em">ai cosmetic</h2>
+    <div style="position:relative; z-index:2; display:grid; grid-template-columns:repeat(3,1fr); gap:0; padding:0 clamp(12px,4.5vw,72px)">
+      <div style="aspect-ratio:585/916; background:#dcdad7; overflow:hidden"><img src="near-1.avif" alt="NEAR Model mit Herz-Medaillon" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block"></img></div>
+      <div style="aspect-ratio:585/916; background:#dcdad7; overflow:hidden"><img src="near-2.avif" alt="NEAR Herz-Medaillon mit Lippenfarbe" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block"></img></div>
+      <div style="aspect-ratio:585/916; background:#dcdad7; overflow:hidden"><img src="near-3.avif" alt="NEAR Lippen-Nahaufnahme" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block"></img></div>
+    </div>
+    <div style="position:relative; z-index:1; width:100%; margin-top:-11.8%; aspect-ratio:1902/746; background:#cfd3d6; overflow:visible">
+      <img src="near-4.avif" alt="NEAR Verpackung mit Medaillon" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block"></img>
+      <div style="position:absolute; left:50%; bottom:0; transform:translate(-50%,42%); display:flex; align-items:flex-end">
+        <button onClick="{{ openNear }}" style="position:relative; isolation:isolate; border:0; cursor:pointer; font-family:inherit; background:#5257b0; color:#fff; border-radius:999px; padding:clamp(24px,3vw,39px) clamp(51px,7.5vw,108px); font-size:clamp(22px,2.55vw,42px); font-weight:600; letter-spacing:.04em; text-transform:uppercase; box-shadow:0 10px 30px rgba(40,42,90,.22), 0 0 0 2px rgba(226,184,255,.95), 0 0 18px 2px rgba(216,180,254,.55), 0 0 34px 6px rgba(216,180,254,.28)" style-hover="background:#464b9e">Open project</button>
         <svg viewBox="0 0 24 30" aria-hidden="true" style="width:clamp(33px,3.9vw,63px); height:auto; margin-left:.1em; margin-bottom:-.15em; display:block; flex:none">
           <path d="M2 1.6 L2 27 L8.4 20.8 L12.6 29.2 L16.4 27.4 L12.2 19 L21 18.6 Z" fill="#fff" stroke="#111" stroke-width="1.8" stroke-linejoin="round"></path>
         </svg>
@@ -674,6 +702,140 @@ is all we've got</pre>
     </div>
   </sc-if>
 
+  <sc-if value="{{ showNear }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed; inset:0; z-index:80; background:#fff; overflow-y:auto; animation:fadeUp .3s ease">
+      <div style="position:relative; max-width:1400px; margin:0 auto; padding:clamp(24px,4vw,64px) clamp(20px,4vw,64px) clamp(80px,12vh,160px)">
+        <div style="display:flex; align-items:center; justify-content:center; gap:clamp(16px,3vw,48px); padding:clamp(12px,2vw,32px) 0 clamp(28px,5vh,64px)">
+          <h2 style="margin:0; font-size:clamp(24px,4.4vw,58px); font-weight:600; letter-spacing:-.02em; text-align:center">NEAR - ai cosmetic</h2>
+          <button onClick="{{ closeModal }}" aria-label="Schließen" style="flex:none; width:clamp(40px,4.4vw,62px); height:clamp(40px,4.4vw,62px); border-radius:50%; border:3px solid #111; background:#fff; cursor:pointer; font-family:inherit; font-size:clamp(17px,2vw,26px); font-weight:600; line-height:1; color:#111; display:flex; align-items:center; justify-content:center" style-hover="background:#111; color:#fff">X</button>
+        </div>
+
+        <div class="near-cols">
+          <div style="min-width:0">
+            <div style="background:#e2ddd9; aspect-ratio:855/540; display:flex; align-items:center"><img src="heartlocket.avif" alt="NEAR Heart Locket – Blush &amp; Lips Balsam" style="width:61.4%; height:auto; margin-left:14%; display:block"></img></div>
+            <div style="display:grid; grid-template-columns:555fr 299fr">
+              <button onClick="{{ openNearModel }}" aria-label="Model groß anzeigen" style="min-width:0; border:0; padding:0; cursor:zoom-in; background:#dcdad7; aspect-ratio:555/531">
+                <img src="nearcosmetic.avif" alt="NEAR Model" style="width:100%; height:100%; object-fit:cover; display:block"></img>
+              </button>
+              <button onClick="{{ openNearReel }}" aria-label="Reel abspielen" style="position:relative; min-width:0; border:0; padding:0; cursor:pointer; background:#b09580">
+                <img src="near-video.avif" alt="NEAR Medaillon Detail" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block"></img>
+                <span style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:clamp(44px,5vw,72px); height:clamp(44px,5vw,72px); border-radius:50%; background:rgba(255,255,255,.9); display:flex; align-items:center; justify-content:center"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:45%; height:45%; margin-left:6%"><path d="M5 3 L21 12 L5 21 Z" fill="#111"></path></svg></span>
+              </button>
+            </div>
+          </div>
+
+          <div class="near-gallery" style="min-width:0">
+            <div class="near-gallery-row">
+            <div class="near-thumbs">
+              <sc-for list="{{ nearThumbs }}" as="t" hint-placeholder-count="6">
+                <button onClick="{{ t.pick }}" aria-label="Produktbild {{ t.label }}" style="flex:1 1 0; min-height:0; max-width:70px; padding:0; overflow:hidden; cursor:pointer; background:#fff; border:{{ t.border }}"><img src="{{ t.src }}" alt="" style="width:100%; height:100%; object-fit:cover; display:block"></img></button>
+              </sc-for>
+            </div>
+            <div style="flex:1; min-width:0; aspect-ratio:1/1; position:relative">
+              <img src="{{ nearSrc }}" alt="NEAR Heart Locket Produktbild {{ nearLabel }}" style="position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:block"></img>
+            </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding-top:clamp(48px,8vh,110px)">
+        <h3 style="margin:0 0 clamp(40px,7vh,90px); text-align:center; font-size:clamp(28px,4.6vw,60px); font-weight:600; letter-spacing:-.02em">ai solution</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:clamp(32px,5vw,80px); align-items:start">
+          <div style="display:flex; flex-direction:column; gap:clamp(24px,3vw,44px)">
+            <div style="display:flex; flex-direction:column; gap:14px">
+              <div style="display:flex; justify-content:flex-end; gap:8px">
+                <sc-if value="{{ sol1Active }}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{ setSol1 }}" style="border:1px solid #111; background:#111; color:#fff; border-radius:999px; padding:7px 15px; font-family:inherit; font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; cursor:pointer">OUTTAKE 1</button>
+                </sc-if>
+                <sc-if value="{{ sol1Off }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ setSol1 }}" style="border:1px solid #ddd9d5; background:transparent; color:#8d857c; border-radius:999px; padding:7px 15px; font-family:inherit; font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; cursor:pointer" style-hover="border-color:#111; color:#111">OUTTAKE 1</button>
+                </sc-if>
+                <sc-if value="{{ sol2Active }}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{ setSol2 }}" style="border:1px solid #111; background:#111; color:#fff; border-radius:999px; padding:7px 15px; font-family:inherit; font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; cursor:pointer">OUTTAKE 2</button>
+                </sc-if>
+                <sc-if value="{{ sol2Off }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ setSol2 }}" style="border:1px solid #ddd9d5; background:transparent; color:#8d857c; border-radius:999px; padding:7px 15px; font-family:inherit; font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; cursor:pointer" style-hover="border-color:#111; color:#111">OUTTAKE 2</button>
+                </sc-if>
+                <sc-if value="{{ sol3Active }}" hint-placeholder-val="{{ true }}">
+                  <button onClick="{{ setSol3 }}" style="border:1px solid #111; background:#111; color:#fff; border-radius:999px; padding:7px 15px; font-family:inherit; font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; cursor:pointer">OUTTAKE 3</button>
+                </sc-if>
+                <sc-if value="{{ sol3Off }}" hint-placeholder-val="{{ false }}">
+                  <button onClick="{{ setSol3 }}" style="border:1px solid #ddd9d5; background:transparent; color:#8d857c; border-radius:999px; padding:7px 15px; font-family:inherit; font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; cursor:pointer" style-hover="border-color:#111; color:#111">OUTTAKE 3</button>
+                </sc-if>
+              </div>
+              <sc-if value="{{ sol1Active }}" hint-placeholder-val="{{ false }}">
+                <img src="near-challenges1.avif" alt="NEAR Challenge Outtake 1" style="width:100%; aspect-ratio:827/466; object-fit:cover; display:block; background:#e9e7e4"></img>
+              </sc-if>
+              <sc-if value="{{ sol2Active }}" hint-placeholder-val="{{ false }}">
+                <img src="near-challenges2.avif" alt="NEAR Challenge Outtake 2" style="width:100%; aspect-ratio:827/466; object-fit:cover; display:block; background:#e9e7e4"></img>
+              </sc-if>
+              <sc-if value="{{ sol3Active }}" hint-placeholder-val="{{ false }}">
+                <img src="near-challenges3.avif" alt="NEAR Challenge Outtake 3" style="width:100%; aspect-ratio:827/466; object-fit:cover; display:block; background:#e9e7e4"></img>
+              </sc-if>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:14px">
+        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:10px; border:1px solid #e4e1e6; border-radius:999px; padding:10px 22px 10px 10px">
+          <div style="display:flex; flex-wrap:wrap; gap:8px"><span style="background:#ece9f0; border-radius:999px; padding:9px 16px; font-size:clamp(9px,.75vw,12px); font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:#3a3634; white-space:nowrap">ChatGPT</span><span style="background:#ece9f0; border-radius:999px; padding:9px 16px; font-size:clamp(9px,.75vw,12px); font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:#3a3634; white-space:nowrap">Midjourney</span><span style="background:#ece9f0; border-radius:999px; padding:9px 16px; font-size:clamp(9px,.75vw,12px); font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:#3a3634; white-space:nowrap">Nano Banana</span></div>
+          <span style="font-size:clamp(12px,1.05vw,16px); font-weight:600; letter-spacing:-.01em; color:#111; margin-left:8px">concept &amp; image generation</span>
+        </div>
+        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:10px; border:1px solid #e4e1e6; border-radius:999px; padding:10px 22px 10px 10px">
+          <div style="display:flex; flex-wrap:wrap; gap:8px"><span style="background:#ece9f0; border-radius:999px; padding:9px 16px; font-size:clamp(9px,.75vw,12px); font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:#3a3634; white-space:nowrap">RunwayML</span><span style="background:#ece9f0; border-radius:999px; padding:9px 16px; font-size:clamp(9px,.75vw,12px); font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:#3a3634; white-space:nowrap">Seedance</span><span style="background:#ece9f0; border-radius:999px; padding:9px 16px; font-size:clamp(9px,.75vw,12px); font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:#3a3634; white-space:nowrap">Midjourney</span></div>
+          <span style="font-size:clamp(12px,1.05vw,16px); font-weight:600; letter-spacing:-.01em; color:#111; margin-left:8px">video generation</span>
+        </div>
+        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:10px; border:1px solid #e4e1e6; border-radius:999px; padding:10px 22px 10px 10px">
+          <div style="display:flex; flex-wrap:wrap; gap:8px"><span style="background:#ece9f0; border-radius:999px; padding:9px 16px; font-size:clamp(9px,.75vw,12px); font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:#3a3634; white-space:nowrap">Suno</span><span style="background:#ece9f0; border-radius:999px; padding:9px 16px; font-size:clamp(9px,.75vw,12px); font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:#3a3634; white-space:nowrap">ElevenLabs</span></div>
+          <span style="font-size:clamp(12px,1.05vw,16px); font-weight:600; letter-spacing:-.01em; color:#111; margin-left:8px">audio &amp; music generation</span>
+        </div>
+        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:10px; border:1px solid #e4e1e6; border-radius:999px; padding:10px 22px 10px 10px">
+          <div style="display:flex; flex-wrap:wrap; gap:8px"><span style="background:#ece9f0; border-radius:999px; padding:9px 16px; font-size:clamp(9px,.75vw,12px); font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:#3a3634; white-space:nowrap">Adobe Premiere Pro</span><span style="background:#ece9f0; border-radius:999px; padding:9px 16px; font-size:clamp(9px,.75vw,12px); font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:#3a3634; white-space:nowrap">CapCut</span></div>
+          <span style="font-size:clamp(12px,1.05vw,16px); font-weight:600; letter-spacing:-.01em; color:#111; margin-left:8px">video cut</span>
+        </div>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:clamp(20px,2.4vw,34px)">
+            <div style="display:flex; flex-direction:column; gap:10px">
+              <span style="font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#8d857c">Challenges</span>
+              <p style="margin:0; font-size:clamp(14px,1.2vw,17px); line-height:1.6; font-weight:300; color:#3a3634; text-wrap:pretty">Die größte Herausforderung der KI-generierten Produktvisualisierung lag in der präzisen Integration von Logos und Typografie auf der Produkt Oberfläche.</p>
+              <p style="margin:0; font-size:clamp(14px,1.2vw,17px); line-height:1.6; font-weight:300; color:#3a3634; text-wrap:pretty">Dabei traten zwei wesentliche Probleme auf:</p>
+              <ul style="margin:0; padding-left:1.3em; display:flex; flex-direction:column; gap:8px">
+                <li style="font-size:clamp(14px,1.2vw,17px); line-height:1.6; font-weight:300; color:#3a3634; text-wrap:pretty"><strong style="font-weight:600">Ungenaue Positionierung:</strong> Trotz detaillierter Prompts platzierte die KI Logos und Schriftzüge nicht exakt an den gewünschten Stellen.</li>
+                <li style="font-size:clamp(14px,1.2vw,17px); line-height:1.6; font-weight:300; color:#3a3634; text-wrap:pretty"><strong style="font-weight:600">Fehlerhafte Typografie:</strong> Die KI veränderte wiederholt die ursprüngliche Schriftart, Logo, Proportionen oder einzelne Buchstaben, wodurch die Markenkonsistenz verloren ging.</li>
+              </ul>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px">
+              <span style="font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#8d857c">Solutions</span>
+              <p style="margin:0; font-size:clamp(14px,1.2vw,17px); line-height:1.6; font-weight:300; color:#3a3634; text-wrap:pretty">Um wiederholte Generierungen zu vermeiden und eine präzisere Kontrolle über das Branding zu erhalten, setzte ich auf eine gezielte Maskierung statt reiner Prompt-Steuerung:</p>
+              <ol style="margin:0; padding-left:1.3em; display:flex; flex-direction:column; gap:8px">
+                <li style="font-size:clamp(14px,1.2vw,17px); line-height:1.6; font-weight:300; color:#3a3634; text-wrap:pretty"><strong style="font-weight:600">Farbige Maske:</strong> Die gewünschte Position und Form des Logos wurden mithilfe einer farbigen Maske direkt auf dem Referenzbild markiert.</li>
+                <li style="font-size:clamp(14px,1.2vw,17px); line-height:1.6; font-weight:300; color:#3a3634; text-wrap:pretty"><strong style="font-weight:600">Gezielte Generierung:</strong> Die Maske diente der KI als visuelle Orientierung, um das Logo präziser auf der Produkt Oberfläche zu platzieren.</li>
+                <li style="font-size:clamp(14px,1.2vw,17px); line-height:1.6; font-weight:300; color:#3a3634; text-wrap:pretty"><strong style="font-weight:600">Konsistentes Branding:</strong> Durch die Kombination aus visueller Referenz und gezieltem Prompting ließ sich die Positionierung verbessern und die ursprüngliche Typografie zuverlässiger beibehalten.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+        </div>
+
+        <div style="display:flex; justify-content:center; padding:clamp(48px,8vh,110px) 0 0">
+          <button onClick="{{ closeModal }}" style="border:0; cursor:pointer; font-family:inherit; background:#5257b0; color:#fff; border-radius:999px; padding:clamp(15px,1.8vw,24px) clamp(34px,5vw,68px); font-size:clamp(14px,1.5vw,24px); font-weight:600; letter-spacing:.04em; text-transform:uppercase" style-hover="background:#464b9e">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <sc-if value="{{ nearModelOpen }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ closeNearZoom }}" style="position:fixed; inset:0; z-index:90; background:rgba(18,16,15,.9); display:flex; align-items:center; justify-content:center; padding:clamp(16px,4vw,56px); animation:fadeUp .25s ease">
+        <img onClick="{{ stop }}" src="near-cosmetic-model.avif" alt="NEAR Model Großansicht" style="max-width:100%; max-height:100%; object-fit:contain; display:block"></img>
+        <button onClick="{{ closeNearZoom }}" aria-label="Großansicht schließen" style="position:absolute; top:16px; right:18px; width:44px; height:44px; border-radius:50%; border:0; background:#fff; cursor:pointer; font-family:inherit; font-size:18px; font-weight:700; color:#111">X</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ nearReelOpen }}" hint-placeholder-val="{{ false }}">
+      <div onClick="{{ closeNearZoom }}" style="position:fixed; inset:0; z-index:90; background:rgba(18,16,15,.9); display:flex; align-items:center; justify-content:center; padding:clamp(16px,4vw,56px); animation:fadeUp .25s ease">
+        <video onClick="{{ stop }}" src="near-reel-ad.mp4" autoPlay="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" controls="{{ true }}" style="height:min(86vh,160vw); max-width:100%; aspect-ratio:9/16; object-fit:contain; display:block; background:#000"></video>
+        <button onClick="{{ closeNearZoom }}" aria-label="Großansicht schließen" style="position:absolute; top:16px; right:18px; width:44px; height:44px; border-radius:50%; border:0; background:#fff; cursor:pointer; font-family:inherit; font-size:18px; font-weight:700; color:#111">X</button>
+      </div>
+    </sc-if>
+  </sc-if>
+
   <sc-if value="{{ showComfy }}" hint-placeholder-val="{{ false }}">
     <div style="position:fixed; inset:0; z-index:80; background:#fff; overflow-y:auto; animation:fadeUp .3s ease">
       <div style="max-width:1400px; margin:0 auto; padding:clamp(24px,4vw,64px) clamp(20px,4vw,64px) 0">
@@ -990,6 +1152,7 @@ class Component extends DCLogic {
     if (v) { v.muted = true; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
     this.onKey = (e) => {
       if (e.key !== 'Escape') return;
+      if (this.state.nearZoom) { this.setState({ nearZoom: null }); return; }
       if (this.state.modal) { this.closeModal(); } else { this.setState({ active: null }); }
     };
     window.addEventListener('keydown', this.onKey);
@@ -1095,8 +1258,8 @@ class Component extends DCLogic {
     window.addEventListener('mouseup', up);
   }
 
-  static SLUGS = { nandemoii: 'nandemoii', eggo: 'eggo', comfy: 'comfyui', serum: 'serum', impressum: 'impressum' };
-  static ROUTES = { nandemoii: ['nandemoii'], eggo: ['eggo'], comfyui: ['comfy', { zoom: 0.62 }], serum: ['serum', { phase: 0 }], impressum: ['impressum'] };
+  static SLUGS = { nandemoii: 'nandemoii', eggo: 'eggo', comfy: 'comfyui', serum: 'serum', near: 'nearcosmetic', impressum: 'impressum' };
+  static ROUTES = { nandemoii: ['nandemoii'], eggo: ['eggo'], comfyui: ['comfy', { zoom: 0.62 }], serum: ['serum', { phase: 0 }], nearcosmetic: ['near'], impressum: ['impressum'] };
 
   openModal(name, extra, fromHash) {
     if (!this.state.modal) this.savedScroll = window.scrollY || document.documentElement.scrollTop || 0;
@@ -1129,7 +1292,7 @@ class Component extends DCLogic {
 
   closeModal(fromPop) {
     const y = this.savedScroll || 0;
-    this.setState({ modal: null, reelPlaying: false });
+    this.setState({ modal: null, reelPlaying: false, nearZoom: null, nearImg: 0 });
     document.body.style.overflow = '';
     requestAnimationFrame(() => window.scrollTo(0, y));
     if (fromPop) { this.pushedHash = false; return; }
@@ -1324,6 +1487,21 @@ class Component extends DCLogic {
       setSol3: () => this.setState({ solVideo: 2 }),
       openEggo: () => this.openModal('eggo'),
       openNandemoii: () => this.openModal('nandemoii'),
+      showNear: this.state.modal === 'near',
+      openNear: () => this.openModal('near'),
+      openNearModel: () => this.setState({ nearZoom: 'model' }),
+      openNearReel: () => this.setState({ nearZoom: 'reel' }),
+      closeNearZoom: () => this.setState({ nearZoom: null }),
+      nearModelOpen: this.state.nearZoom === 'model',
+      nearReelOpen: this.state.nearZoom === 'reel',
+      nearLabel: (this.state.nearImg || 0) + 1,
+      nearSrc: 'near-heartpendant' + (this.state.nearImg ? this.state.nearImg + 1 : '') + '.avif',
+      nearThumbs: [0, 1, 2, 3, 4, 5].map((i) => ({
+        label: i + 1,
+        src: 'near-heartpendant' + (i ? i + 1 : '') + '.avif',
+        border: (this.state.nearImg || 0) === i ? '2px solid #111' : '2px solid transparent',
+        pick: () => this.setState({ nearImg: i })
+      })),
       closeModal: () => this.closeModal(),
       songRef: this.songRef,
       songIcon: this.state.songPlaying ? '❚❚' : '▶',
